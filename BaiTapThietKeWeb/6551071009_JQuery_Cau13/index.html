@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+        <title>Home</title>
+        <meta charset="UTF-8">
+        <!--Font Awesome CDN Link-->
+        <link href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" type="text/css"/>
+        <link rel="stylesheet" href="css/style.css">
+        <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    </head>
+    <body>
+        <div class="password-show-card">
+            <input type="password" class="input-control" id="password" placeholder="Enter Password">
+            <i class="fa fa-eye password-show" id="toggleEye"></i>
+            <!-- <i class="fa fa-eye-slash"></i> -->
+        </div>
+        <script>
+            $(function(){
+                $("#toggleEye").click(function(){
+                    const passInput = $("#password");
+                    // Nếu đang ẩn thì hiện mật khẩu
+                    if (passInput.attr("type") === "password") {
+                    passInput.attr("type", "text");
+                    $(this).removeClass("fa-eye").addClass("fa-eye-slash");
+                    } else {
+                    // Ngược lại, ẩn lại mật khẩu
+                    passInput.attr("type", "password");
+                    $(this).removeClass("fa-eye-slash").addClass("fa-eye");
+                    }
+                });
+            });
+        </script>
+    </body>
+</html>

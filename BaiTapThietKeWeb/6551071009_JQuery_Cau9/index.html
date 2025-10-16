@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="vi">
+    <head>
+        <meta charset="UTF-8">
+        <title>Form Validation Exercise</title>
+        <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+        <style>
+            body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+            }
+            h2 {
+            text-align: center;
+            }
+            form {
+            width: 500px;
+            margin: auto;
+            border: 1px solid #ccc;
+            padding: 30px;
+            border-radius: 10px;
+            background-color: #f9f9f9;
+            }
+            label {
+            display: inline-block;
+            width: 230px;
+            margin-top: 10px;
+            }
+            input[type="text"],
+            input[type="email"],
+            select {
+            width: 180px;
+            padding: 4px;
+            }
+            .buttons {
+            text-align: center;
+            margin-top: 20px;
+            }
+            .error {
+            color: red;
+            font-size: 13px;
+            margin-left: 5px;
+            }
+        </style>
+    </head>
+    <body>
+        <h2>Personal Information</h2>
+
+        <form id="infoForm">
+            <label>Enter name*:</label>
+            <input type="text" id="name"><br>
+            
+            <label>Sex*:</label>
+            <input type="radio" name="sex" value="Male">Male
+            <input type="radio" name="sex" value="Famele">Famele<br>
+
+            <label>Enter email address*:</label>
+            <input type="email" id="email"><br>
+
+            <label>Enter birthday (MM/DD/YYYY)*:</label>
+            <input type="text" id="birthday" placeholder="mm/dd/yyyy"><br>
+
+            <label>Enter street address (line 1)*:</label>
+            <input type="text" id="address"><br>
+
+            <label>Enter city*:</label>
+            <input type="text" id="city"><br>
+
+            <label>Select a region*:</label>
+            <select id="region">
+                <option value=""></option>
+                <option>North</option>
+                <option>South</option>
+                <option>East</option>
+                <option>West</option>
+            </select><br>
+            
+            <label>Enter 5-digit ZIP code*:</label>
+            <input type="text" id="zip">
+            
+            <div class="buttons">
+                <button type="button" id="finishBtn">Finished</button>
+                <button type="button" id="clearBtn">Clear</button>
+            </div>
+        </form>
+        <script>
+            $(document).ready(function(){
+                $("#clearBtn").click(function(){
+                    $("#infoForm")[0].reset(); 
+                });
+
+                $("#finishBtn").click(function(){
+                    var name = $("#name").val().trim();
+                    var sex = $("input[name='sex']:checked").val();
+                    var email = $("#email").val().trim();
+                    var birthday = $("#birthday").val().trim();
+                    var address = $("#address").val().trim();
+                    var city = $("#city").val().trim();
+                    var region = $("#region").val();
+                    var zip = $("#zip").val().trim();
+                    var currentYear = new Date().getFullYear();
+
+                    if(!name || !sex || !email || !birthday || !address || !city || !region || !zip){
+                    alert(" Vui lòng nhập đầy đủ các trường có dấu *");
+                    return;
+                    }
+
+                    var emailPattern = /^[A-Za-z0-9]+(\.[A-Za-z0-9]+)?@[A-Za-z0-9]+\.[A-Za-z]{2,}(\.[A-Za-z]{2,})?$/;
+                    if(!emailPattern.test(email)){
+                    alert(" Email không hợp lệ! (Ví dụ: name@gmail.com)");
+                    return;
+                    }
+
+                    var datePattern = /^(0?[1-9]|1[0-2])[\/\-](0?[1-9]|[12][0-9]|3[01])[\/\-](\d{4})$/;
+                    if(!datePattern.test(birthday)){
+                    alert(" Ngày sinh không hợp lệ! Hãy nhập dạng mm/dd/yyyy hoặc mm-dd-yyyy");
+                    return;
+                    }
+                    var parts = birthday.split(/[\/\-]/);
+                    var month = parseInt(parts[0]);
+                    var day = parseInt(parts[1]);
+                    var year = parseInt(parts[2]);
+                    if(year >= currentYear){
+                    alert(" Năm sinh phải nhỏ hơn năm hiện tại!");
+                    return;
+                    }
+
+                    var zipPattern = /^\d{5}$/;
+                    if(!zipPattern.test(zip)){
+                    alert(" ZIP code phải gồm đúng 5 chữ số!");
+                    return;
+                    }
+
+                    alert(" Thông tin hợp lệ! Cảm ơn bạn đã đăng ký!");
+                });
+            });
+        </script>
+    </body>
+</html>
